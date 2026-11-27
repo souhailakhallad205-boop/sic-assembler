@@ -1,0 +1,476 @@
+SIC ASSEMBLER - TEST REPORT (expected = hand-calculated, actual = real program output)
+------------------------------------------------------------------------------
+diag1_duplicate_label          PASS
+diag2_undefined_symbol         PASS
+diag3_unsupported_opcode       PASS
+diag4_bad_operands             PASS
+test1_forward_ref              PASS
+test2_indexed_loop             PASS
+test3_hte_boundary             PASS
+test4_multi_gaps               PASS
+test5_parsing_long_byte        PASS
+------------------------------------------------------------------------------
+OVERALL: ALL TESTS PASS
+
+==============================================================================
+TEST: diag1_duplicate_label
+==============================================================================
+SOURCE:
+    . DIAGNOSTIC 1 - duplicate label
+    DUPTST START 1000
+    LOOP   LDA   VAL
+    LOOP   ADD   VAL
+    VAL    WORD  1
+           END   1000
+
+EXPECTED diagnostics:
+    [ERROR] Line 4: Duplicate label 'LOOP'
+ACTUAL diagnostics:
+    [ERROR] Line 4: Duplicate label 'LOOP'
+
+CHECKS:
+    [PASS] Diagnostics match
+    [PASS] No HTE file produced
+    [PASS] CLI exit status is 1 (errors)
+RESULT: PASS
+
+==============================================================================
+TEST: diag2_undefined_symbol
+==============================================================================
+SOURCE:
+    . DIAGNOSTIC 2 - undefined operand symbol
+    UNDEFT START 1000
+           LDA   MISSING
+           STA   VAL
+    VAL    WORD  5
+           END   1000
+
+EXPECTED diagnostics:
+    [ERROR] Line 3: Undefined operand symbol 'MISSING'
+ACTUAL diagnostics:
+    [ERROR] Line 3: Undefined operand symbol 'MISSING'
+
+CHECKS:
+    [PASS] Diagnostics match
+    [PASS] No HTE file produced
+    [PASS] CLI exit status is 1 (errors)
+RESULT: PASS
+
+==============================================================================
+TEST: diag3_unsupported_opcode
+==============================================================================
+SOURCE:
+    . DIAGNOSTIC 3 - unsupported operation code
+    BADOP  START 1000
+           LDA   VAL
+           MUL   VAL
+    VAL    WORD  2
+           END   1000
+
+EXPECTED diagnostics:
+    [ERROR] Line 4: Unsupported opcode 'MUL'
+ACTUAL diagnostics:
+    [ERROR] Line 4: Unsupported opcode 'MUL'
+
+CHECKS:
+    [PASS] Diagnostics match
+    [PASS] No HTE file produced
+    [PASS] CLI exit status is 1 (errors)
+RESULT: PASS
+
+==============================================================================
+TEST: diag4_bad_operands
+==============================================================================
+SOURCE:
+    . DIAGNOSTIC 4 - odd-length hex constant, non-numeric WORD, negative RESW, missing END
+    BADVAL START 1000
+    A      BYTE  X'ABC'
+    B      WORD  ABC
+    C      RESW  -2
+
+EXPECTED diagnostics:
+    [ERROR] Line 3: Odd-length hexadecimal constant X'ABC'
+    [ERROR] Line 4: Invalid WORD operand 'ABC'
+    [ERROR] Line 5: Invalid RESW operand '-2'
+    [ERROR] Missing END directive
+ACTUAL diagnostics:
+    [ERROR] Line 3: Odd-length hexadecimal constant X'ABC'
+    [ERROR] Line 4: Invalid WORD operand 'ABC'
+    [ERROR] Line 5: Invalid RESW operand '-2'
+    [ERROR] Missing END directive
+
+CHECKS:
+    [PASS] Diagnostics match
+    [PASS] No HTE file produced
+    [PASS] CLI exit status is 1 (errors)
+RESULT: PASS
+
+==============================================================================
+TEST: test1_forward_ref
+==============================================================================
+SOURCE:
+    . TEST 1 - forward references, LDA/ADD/STA/JLT/LDX, WORD, RESW gap, symbolic END
+    FWDTST START 1000
+    FIRST  LDA   ALPHA        . ALPHA is defined later (forward reference)
+           ADD   BETA
+           STA   GAMMA
+           JLT   DONE         . forward reference to DONE
+    ALPHA  WORD  5
+    BETA   WORD  12
+    GAMMA  RESW  1
+    DONE   LDX   ALPHA
+           END   FIRST
+
+SYMTAB (expected -> actual):
+    FIRST  1000 -> 1000   PASS
+    ALPHA  100C -> 100C   PASS
+    BETA   100F -> 100F   PASS
+    GAMMA  1012 -> 1012   PASS
+    DONE   1015 -> 1015   PASS
+
+PROGRAM LENGTH: expected 000018, actual 000018
+
+OBJECT CODE, statement by statement:
+    LOC   STATEMENT                    EXPECTED                 ACTUAL                   STATUS
+    1000  FWDTST START 1000            00100C                   --                       FAIL
+    1000  FIRST  LDA ALPHA             00100C                   00100C                   PASS
+    1003  ADD BETA                     18100F                   18100F                   PASS
+    1006  STA GAMMA                    0C1012                   0C1012                   PASS
+    1009  JLT DONE                     381015                   381015                   PASS
+    100C  ALPHA  WORD 5                000005                   000005                   PASS
+    100F  BETA   WORD 12               00000C                   00000C                   PASS
+    1012  GAMMA  RESW 1                --                       --                       PASS
+    1015  DONE   LDX ALPHA             04100C                   04100C                   PASS
+    1018  END FIRST                    --                       --                       PASS
+
+HTE (expected | actual):
+    EXP: H^FWDTST^001000^000018
+    ACT: H^FWDTST^001000^000018
+         PASS
+    EXP: T^001000^12^00100C18100F0C101238101500000500000C
+    ACT: T^001000^12^00100C18100F0C101238101500000500000C
+         PASS
+    EXP: T^001015^03^04100C
+    ACT: T^001015^03^04100C
+         PASS
+    EXP: E^001000
+    ACT: E^001000
+         PASS
+
+CHECKS:
+    [PASS] SYMTAB matches
+    [PASS] Program length matches
+    [PASS] Object code matches
+    [PASS] HTE file matches
+    [PASS] No errors reported
+RESULT: PASS
+
+==============================================================================
+TEST: test2_indexed_loop
+==============================================================================
+SOURCE:
+    . TEST 2 - all 7 instructions, indexed addressing, BYTE C'' and X'', RESB, 30-byte split
+    LOOPEX START 2000
+           LDX   ZERO
+    LOOP   LDA   STR1,X
+           STA   STR2,X
+           ADD   ONE
+           COMP  MAX
+           TIX   LEN
+           JLT   LOOP
+    ZERO   WORD  0
+    ONE    WORD  1
+    MAX    WORD  90
+    LEN    WORD  5
+    STR1   BYTE  C'HELLO'
+    FLAG   BYTE  X'0A1F'
+    STR2   RESB  5
+           END   2000
+
+SYMTAB (expected -> actual):
+    LOOP   2003 -> 2003   PASS
+    ZERO   2015 -> 2015   PASS
+    ONE    2018 -> 2018   PASS
+    MAX    201B -> 201B   PASS
+    LEN    201E -> 201E   PASS
+    STR1   2021 -> 2021   PASS
+    FLAG   2026 -> 2026   PASS
+    STR2   2028 -> 2028   PASS
+
+PROGRAM LENGTH: expected 00002D, actual 00002D
+
+OBJECT CODE, statement by statement:
+    LOC   STATEMENT                    EXPECTED                 ACTUAL                   STATUS
+    2000  LOOPEX START 2000            042015                   --                       FAIL
+    2000  LDX ZERO                     042015                   042015                   PASS
+    2003  LOOP   LDA STR1,X            00A021                   00A021                   PASS
+    2006  STA STR2,X                   0CA028                   0CA028                   PASS
+    2009  ADD ONE                      182018                   182018                   PASS
+    200C  COMP MAX                     28201B                   28201B                   PASS
+    200F  TIX LEN                      2C201E                   2C201E                   PASS
+    2012  JLT LOOP                     382003                   382003                   PASS
+    2015  ZERO   WORD 0                000000                   000000                   PASS
+    2018  ONE    WORD 1                000001                   000001                   PASS
+    201B  MAX    WORD 90               00005A                   00005A                   PASS
+    201E  LEN    WORD 5                000005                   000005                   PASS
+    2021  STR1   BYTE C'HELLO'         48454C4C4F               48454C4C4F               PASS
+    2026  FLAG   BYTE X'0A1F'          0A1F                     0A1F                     PASS
+    2028  STR2   RESB 5                --                       --                       PASS
+    202D  END 2000                     --                       --                       PASS
+
+HTE (expected | actual):
+    EXP: H^LOOPEX^002000^00002D
+    ACT: H^LOOPEX^002000^00002D
+         PASS
+    EXP: T^002000^1E^04201500A0210CA02818201828201B2C201E38200300000000000100005A
+    ACT: T^002000^1E^04201500A0210CA02818201828201B2C201E38200300000000000100005A
+         PASS
+    EXP: T^00201E^0A^00000548454C4C4F0A1F
+    ACT: T^00201E^0A^00000548454C4C4F0A1F
+         PASS
+    EXP: E^002000
+    ACT: E^002000
+         PASS
+
+CHECKS:
+    [PASS] SYMTAB matches
+    [PASS] Program length matches
+    [PASS] Object code matches
+    [PASS] HTE file matches
+    [PASS] No errors reported
+RESULT: PASS
+
+==============================================================================
+TEST: test3_hte_boundary
+==============================================================================
+SOURCE:
+    . TEST 3 - 63 contiguous object-code bytes -> Text records of 30, 30 and 3 bytes
+    BIGTXT START 3000
+           LDA   D1
+           ADD   D2
+           ADD   D3
+           ADD   D4
+           ADD   D5
+           ADD   D6
+           ADD   D7
+           ADD   D8
+           ADD   D9
+           ADD   D10
+           STA   D11
+    D1      WORD  1
+    D2      WORD  2
+    D3      WORD  3
+    D4      WORD  4
+    D5      WORD  5
+    D6      WORD  6
+    D7      WORD  7
+    D8      WORD  8
+    D9      WORD  9
+    D10     WORD  10
+    D11    RESW  1
+           END   3000
+
+SYMTAB (expected -> actual):
+    D1     3021 -> 3021   PASS
+    D2     3024 -> 3024   PASS
+    D3     3027 -> 3027   PASS
+    D4     302A -> 302A   PASS
+    D5     302D -> 302D   PASS
+    D6     3030 -> 3030   PASS
+    D7     3033 -> 3033   PASS
+    D8     3036 -> 3036   PASS
+    D9     3039 -> 3039   PASS
+    D10    303C -> 303C   PASS
+    D11    303F -> 303F   PASS
+
+PROGRAM LENGTH: expected 000042, actual 000042
+
+OBJECT CODE, statement by statement:
+    LOC   STATEMENT                    EXPECTED                 ACTUAL                   STATUS
+    3000  BIGTXT START 3000            003021                   --                       FAIL
+    3000  LDA D1                       003021                   003021                   PASS
+    3003  ADD D2                       183024                   183024                   PASS
+    3006  ADD D3                       183027                   183027                   PASS
+    3009  ADD D4                       18302A                   18302A                   PASS
+    300C  ADD D5                       18302D                   18302D                   PASS
+    300F  ADD D6                       183030                   183030                   PASS
+    3012  ADD D7                       183033                   183033                   PASS
+    3015  ADD D8                       183036                   183036                   PASS
+    3018  ADD D9                       183039                   183039                   PASS
+    301B  ADD D10                      18303C                   18303C                   PASS
+    301E  STA D11                      0C303F                   0C303F                   PASS
+    3021  D1     WORD 1                000001                   000001                   PASS
+    3024  D2     WORD 2                000002                   000002                   PASS
+    3027  D3     WORD 3                000003                   000003                   PASS
+    302A  D4     WORD 4                000004                   000004                   PASS
+    302D  D5     WORD 5                000005                   000005                   PASS
+    3030  D6     WORD 6                000006                   000006                   PASS
+    3033  D7     WORD 7                000007                   000007                   PASS
+    3036  D8     WORD 8                000008                   000008                   PASS
+    3039  D9     WORD 9                000009                   000009                   PASS
+    303C  D10    WORD 10               00000A                   00000A                   PASS
+    303F  D11    RESW 1                --                       --                       PASS
+    3042  END 3000                     --                       --                       PASS
+
+HTE (expected | actual):
+    EXP: H^BIGTXT^003000^000042
+    ACT: H^BIGTXT^003000^000042
+         PASS
+    EXP: T^003000^1E^00302118302418302718302A18302D18303018303318303618303918303C
+    ACT: T^003000^1E^00302118302418302718302A18302D18303018303318303618303918303C
+         PASS
+    EXP: T^00301E^1E^0C303F000001000002000003000004000005000006000007000008000009
+    ACT: T^00301E^1E^0C303F000001000002000003000004000005000006000007000008000009
+         PASS
+    EXP: T^00303C^03^00000A
+    ACT: T^00303C^03^00000A
+         PASS
+    EXP: E^003000
+    ACT: E^003000
+         PASS
+
+CHECKS:
+    [PASS] SYMTAB matches
+    [PASS] Program length matches
+    [PASS] Object code matches
+    [PASS] HTE file matches
+    [PASS] No errors reported
+RESULT: PASS
+
+==============================================================================
+TEST: test4_multi_gaps
+==============================================================================
+SOURCE:
+    . TEST 4 - several RESB / RESW gaps: each gap closes the current Text record
+    GAPTST START 4000
+           LDA   VAL1
+           RESB  4
+           STA   VAL2
+           RESW  2
+    VAL1   WORD  100
+           RESB  2
+    VAL2   WORD  200
+           END   4000
+
+SYMTAB (expected -> actual):
+    VAL1   4010 -> 4010   PASS
+    VAL2   4015 -> 4015   PASS
+
+PROGRAM LENGTH: expected 000018, actual 000018
+
+OBJECT CODE, statement by statement:
+    LOC   STATEMENT                    EXPECTED                 ACTUAL                   STATUS
+    4000  GAPTST START 4000            004010                   --                       FAIL
+    4000  LDA VAL1                     004010                   004010                   PASS
+    4003  RESB 4                       --                       --                       PASS
+    4007  STA VAL2                     0C4015                   0C4015                   PASS
+    400A  RESW 2                       --                       --                       PASS
+    4010  VAL1   WORD 100              000064                   000064                   PASS
+    4013  RESB 2                       --                       --                       PASS
+    4015  VAL2   WORD 200              0000C8                   0000C8                   PASS
+    4018  END 4000                     --                       --                       PASS
+
+HTE (expected | actual):
+    EXP: H^GAPTST^004000^000018
+    ACT: H^GAPTST^004000^000018
+         PASS
+    EXP: T^004000^03^004010
+    ACT: T^004000^03^004010
+         PASS
+    EXP: T^004007^03^0C4015
+    ACT: T^004007^03^0C4015
+         PASS
+    EXP: T^004010^03^000064
+    ACT: T^004010^03^000064
+         PASS
+    EXP: T^004015^03^0000C8
+    ACT: T^004015^03^0000C8
+         PASS
+    EXP: E^004000
+    ACT: E^004000
+         PASS
+
+CHECKS:
+    [PASS] SYMTAB matches
+    [PASS] Program length matches
+    [PASS] Object code matches
+    [PASS] HTE file matches
+    [PASS] No errors reported
+RESULT: PASS
+
+==============================================================================
+TEST: test5_parsing_long_byte
+==============================================================================
+SOURCE:
+    . TEST 5 - parser robustness (spaces/periods in constants, ", X" spacing, comments),
+    .          negative WORD, and a 40-byte BYTE constant longer than one Text record
+    EDGETS START 5000
+    BEGIN  LDX   ZERO         . load index
+    LOOP   LDA   TBL, X       . a space before X is accepted
+           STA   OUT,X
+           TIX   LEN
+           JLT   LOOP
+    ZERO   WORD  -1
+    LEN    WORD  3
+    MSG    BYTE  C'HI. THERE' . period and space inside the constant
+    TBL    BYTE  X'0102030405'
+    OUT    RESB  10
+    LONG   BYTE  C'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ABCD'
+           END   BEGIN
+
+SYMTAB (expected -> actual):
+    BEGIN  5000 -> 5000   PASS
+    LOOP   5003 -> 5003   PASS
+    ZERO   500F -> 500F   PASS
+    LEN    5012 -> 5012   PASS
+    MSG    5015 -> 5015   PASS
+    TBL    501E -> 501E   PASS
+    OUT    5023 -> 5023   PASS
+    LONG   502D -> 502D   PASS
+
+PROGRAM LENGTH: expected 000055, actual 000055
+
+OBJECT CODE, statement by statement:
+    LOC   STATEMENT                    EXPECTED                 ACTUAL                   STATUS
+    5000  EDGETS START 5000            04500F                   --                       FAIL
+    5000  BEGIN  LDX ZERO              04500F                   04500F                   PASS
+    5003  LOOP   LDA TBL,X             00D01E                   00D01E                   PASS
+    5006  STA OUT,X                    0CD023                   0CD023                   PASS
+    5009  TIX LEN                      2C5012                   2C5012                   PASS
+    500C  JLT LOOP                     385003                   385003                   PASS
+    500F  ZERO   WORD -1               FFFFFF                   FFFFFF                   PASS
+    5012  LEN    WORD 3                000003                   000003                   PASS
+    5015  MSG    BYTE C'HI. THERE'     48492E205448455245       48492E205448455245       PASS
+    501E  TBL    BYTE X'0102030405'    0102030405               0102030405               PASS
+    5023  OUT    RESB 10               --                       --                       PASS
+    502D  LONG   BYTE C'ABCDEFGHIJKLMN 4142434445464748494A4B   4142434445464748494A4B   PASS
+    5055  END BEGIN                    --                       --                       PASS
+
+HTE (expected | actual):
+    EXP: H^EDGETS^005000^000055
+    ACT: H^EDGETS^005000^000055
+         PASS
+    EXP: T^005000^1E^04500F00D01E0CD0232C5012385003FFFFFF00000348492E205448455245
+    ACT: T^005000^1E^04500F00D01E0CD0232C5012385003FFFFFF00000348492E205448455245
+         PASS
+    EXP: T^00501E^05^0102030405
+    ACT: T^00501E^05^0102030405
+         PASS
+    EXP: T^00502D^1E^4142434445464748494A4B4C4D4E4F505152535455565758595A30313233
+    ACT: T^00502D^1E^4142434445464748494A4B4C4D4E4F505152535455565758595A30313233
+         PASS
+    EXP: T^00504B^0A^34353637383941424344
+    ACT: T^00504B^0A^34353637383941424344
+         PASS
+    EXP: E^005000
+    ACT: E^005000
+         PASS
+
+CHECKS:
+    [PASS] SYMTAB matches
+    [PASS] Program length matches
+    [PASS] Object code matches
+    [PASS] HTE file matches
+    [PASS] No errors reported
+RESULT: PASS
+

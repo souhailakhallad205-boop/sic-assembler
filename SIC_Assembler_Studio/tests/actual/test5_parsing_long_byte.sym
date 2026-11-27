@@ -1,0 +1,13 @@
+SYMBOL TABLE (SYMTAB)
+Program: EDGETS   Start: 5000   End: 5055   Length: 000055 (85 bytes)
+
+LABEL   ADDRESS
+-----   -------
+BEGIN   5000
+LOOP    5003
+ZERO    500F
+LEN     5012
+MSG     5015
+TBL     501E
+OUT     5023
+LONG    502D

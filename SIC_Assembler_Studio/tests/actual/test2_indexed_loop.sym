@@ -1,0 +1,13 @@
+SYMBOL TABLE (SYMTAB)
+Program: LOOPEX   Start: 2000   End: 202D   Length: 00002D (45 bytes)
+
+LABEL   ADDRESS
+-----   -------
+LOOP    2003
+ZERO    2015
+ONE     2018
+MAX     201B
+LEN     201E
+STR1    2021
+FLAG    2026
+STR2    2028

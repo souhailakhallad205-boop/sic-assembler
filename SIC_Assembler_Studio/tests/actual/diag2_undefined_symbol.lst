@@ -1,0 +1,11 @@
+ASSEMBLY LISTING
+LINE  LOC   LABEL   OPCODE  OPERAND                OBJECT CODE
+----  ---   -----   ------  -------                -----------
+   2  1000  UNDEFT  START   1000                   -- no object code (assembler directive)
+   3  1000          LDA     MISSING                ** ERROR - no object code **
+   4  1003          STA     VAL                    0C1006
+   5  1006  VAL     WORD    5                      000005
+   6  1009          END     1000                   -- no object code (assembler directive)
+
+DIAGNOSTICS
+[ERROR] Line 3: Undefined operand symbol 'MISSING'

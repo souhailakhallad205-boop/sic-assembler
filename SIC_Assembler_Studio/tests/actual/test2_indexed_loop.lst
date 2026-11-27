@@ -1,0 +1,19 @@
+ASSEMBLY LISTING
+LINE  LOC   LABEL   OPCODE  OPERAND                OBJECT CODE
+----  ---   -----   ------  -------                -----------
+   2  2000  LOOPEX  START   2000                   -- no object code (assembler directive)
+   3  2000          LDX     ZERO                   042015
+   4  2003  LOOP    LDA     STR1,X                 00A021
+   5  2006          STA     STR2,X                 0CA028
+   6  2009          ADD     ONE                    182018
+   7  200C          COMP    MAX                    28201B
+   8  200F          TIX     LEN                    2C201E
+   9  2012          JLT     LOOP                   382003
+  10  2015  ZERO    WORD    0                      000000
+  11  2018  ONE     WORD    1                      000001
+  12  201B  MAX     WORD    90                     00005A
+  13  201E  LEN     WORD    5                      000005
+  14  2021  STR1    BYTE    C'HELLO'               48454C4C4F
+  15  2026  FLAG    BYTE    X'0A1F'                0A1F
+  16  2028  STR2    RESB    5                      -- no object code (reserved storage)
+  17  202D          END     2000                   -- no object code (assembler directive)

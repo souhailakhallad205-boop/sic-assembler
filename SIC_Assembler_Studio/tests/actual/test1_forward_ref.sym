@@ -1,0 +1,10 @@
+SYMBOL TABLE (SYMTAB)
+Program: FWDTST   Start: 1000   End: 1018   Length: 000018 (24 bytes)
+
+LABEL   ADDRESS
+-----   -------
+FIRST   1000
+ALPHA   100C
+BETA    100F
+GAMMA   1012
+DONE    1015

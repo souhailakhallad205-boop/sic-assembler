@@ -1,0 +1,6 @@
+. DIAGNOSTIC 1 - duplicate label
+DUPTST START 1000
+LOOP   LDA   VAL
+LOOP   ADD   VAL
+VAL    WORD  1
+       END   1000

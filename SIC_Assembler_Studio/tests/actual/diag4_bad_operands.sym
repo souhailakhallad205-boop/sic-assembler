@@ -1,0 +1,8 @@
+SYMBOL TABLE (SYMTAB)
+Program: BADVAL   Start: 1000   End: 1000   Length: 000000 (0 bytes)
+
+LABEL   ADDRESS
+-----   -------
+A       1000
+B       1000
+C       1000

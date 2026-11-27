@@ -1,0 +1,16 @@
+OBJECT CODE
+LOC   OBJECT CODE              STATEMENT
+---   -----------              ---------
+5000  -- no object code (assembler directive) START 5000
+5000  04500F                   LDX ZERO
+5003  00D01E                   LDA TBL,X
+5006  0CD023                   STA OUT,X
+5009  2C5012                   TIX LEN
+500C  385003                   JLT LOOP
+500F  FFFFFF                   WORD -1
+5012  000003                   WORD 3
+5015  48492E205448455245       BYTE C'HI. THERE'
+501E  0102030405               BYTE X'0102030405'
+5023  -- no object code (reserved storage) RESB 10
+502D  4142434445464748494A4B4C4D4E4F505152535455565758595A3031323334353637383941424344 BYTE C'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ABCD'
+5055  -- no object code (assembler directive) END BEGIN

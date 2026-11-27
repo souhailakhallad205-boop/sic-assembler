@@ -1,0 +1,27 @@
+OBJECT CODE
+LOC   OBJECT CODE              STATEMENT
+---   -----------              ---------
+3000  -- no object code (assembler directive) START 3000
+3000  003021                   LDA D1
+3003  183024                   ADD D2
+3006  183027                   ADD D3
+3009  18302A                   ADD D4
+300C  18302D                   ADD D5
+300F  183030                   ADD D6
+3012  183033                   ADD D7
+3015  183036                   ADD D8
+3018  183039                   ADD D9
+301B  18303C                   ADD D10
+301E  0C303F                   STA D11
+3021  000001                   WORD 1
+3024  000002                   WORD 2
+3027  000003                   WORD 3
+302A  000004                   WORD 4
+302D  000005                   WORD 5
+3030  000006                   WORD 6
+3033  000007                   WORD 7
+3036  000008                   WORD 8
+3039  000009                   WORD 9
+303C  00000A                   WORD 10
+303F  -- no object code (reserved storage) RESW 1
+3042  -- no object code (assembler directive) END 3000

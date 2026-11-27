@@ -1,0 +1,6 @@
+SYMBOL TABLE (SYMTAB)
+Program: BADOP   Start: 1000   End: 1006   Length: 000006 (6 bytes)
+
+LABEL   ADDRESS
+-----   -------
+VAL     1003

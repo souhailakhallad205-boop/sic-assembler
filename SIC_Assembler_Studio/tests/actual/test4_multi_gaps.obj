@@ -1,0 +1,12 @@
+OBJECT CODE
+LOC   OBJECT CODE              STATEMENT
+---   -----------              ---------
+4000  -- no object code (assembler directive) START 4000
+4000  004010                   LDA VAL1
+4003  -- no object code (reserved storage) RESB 4
+4007  0C4015                   STA VAL2
+400A  -- no object code (reserved storage) RESW 2
+4010  000064                   WORD 100
+4013  -- no object code (reserved storage) RESB 2
+4015  0000C8                   WORD 200
+4018  -- no object code (assembler directive) END 4000

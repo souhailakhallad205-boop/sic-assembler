@@ -1,0 +1,7 @@
+SYMBOL TABLE (SYMTAB)
+Program: DUPTST   Start: 1000   End: 1009   Length: 000009 (9 bytes)
+
+LABEL   ADDRESS
+-----   -------
+LOOP    1000
+VAL     1006

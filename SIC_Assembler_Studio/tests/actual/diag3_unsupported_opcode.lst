@@ -1,0 +1,11 @@
+ASSEMBLY LISTING
+LINE  LOC   LABEL   OPCODE  OPERAND                OBJECT CODE
+----  ---   -----   ------  -------                -----------
+   2  1000  BADOP   START   1000                   -- no object code (assembler directive)
+   3  1000          LDA     VAL                    001003
+   4  1003          MUL     VAL                    ** ERROR - no object code **
+   5  1003  VAL     WORD    2                      000002
+   6  1006          END     1000                   -- no object code (assembler directive)
+
+DIAGNOSTICS
+[ERROR] Line 4: Unsupported opcode 'MUL'

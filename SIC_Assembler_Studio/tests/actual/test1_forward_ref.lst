@@ -1,0 +1,13 @@
+ASSEMBLY LISTING
+LINE  LOC   LABEL   OPCODE  OPERAND                OBJECT CODE
+----  ---   -----   ------  -------                -----------
+   2  1000  FWDTST  START   1000                   -- no object code (assembler directive)
+   3  1000  FIRST   LDA     ALPHA                  00100C
+   4  1003          ADD     BETA                   18100F
+   5  1006          STA     GAMMA                  0C1012
+   6  1009          JLT     DONE                   381015
+   7  100C  ALPHA   WORD    5                      000005
+   8  100F  BETA    WORD    12                     00000C
+   9  1012  GAMMA   RESW    1                      -- no object code (reserved storage)
+  10  1015  DONE    LDX     ALPHA                  04100C
+  11  1018          END     FIRST                  -- no object code (assembler directive)

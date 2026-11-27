@@ -1,0 +1,13 @@
+ASSEMBLY LISTING
+LINE  LOC   LABEL   OPCODE  OPERAND                OBJECT CODE
+----  ---   -----   ------  -------                -----------
+   2  1000  BADVAL  START   1000                   -- no object code (assembler directive)
+   3  1000  A       BYTE    X'ABC'                 ** ERROR - no object code **
+   4  1000  B       WORD    ABC                    ** ERROR - no object code **
+   5  1000  C       RESW    -2                     ** ERROR - no object code **
+
+DIAGNOSTICS
+[ERROR] Line 3: Odd-length hexadecimal constant X'ABC'
+[ERROR] Line 4: Invalid WORD operand 'ABC'
+[ERROR] Line 5: Invalid RESW operand '-2'
+[ERROR] Missing END directive

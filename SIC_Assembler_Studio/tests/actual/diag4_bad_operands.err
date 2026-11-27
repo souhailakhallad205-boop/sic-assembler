@@ -1,0 +1,4 @@
+[ERROR] Line 3: Odd-length hexadecimal constant X'ABC'
+[ERROR] Line 4: Invalid WORD operand 'ABC'
+[ERROR] Line 5: Invalid RESW operand '-2'
+[ERROR] Missing END directive

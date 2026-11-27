@@ -1,0 +1,6 @@
+# line 3: X'ABC' has 3 hex digits ; line 4: WORD ABC is not decimal ; line 5: RESW -2 is not a positive count ; no END statement.
+[ERRORS]
+[ERROR] Line 3: Odd-length hexadecimal constant X'ABC'
+[ERROR] Line 4: Invalid WORD operand 'ABC'
+[ERROR] Line 5: Invalid RESW operand '-2'
+[ERROR] Missing END directive

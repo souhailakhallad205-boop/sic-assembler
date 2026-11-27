@@ -1,0 +1,27 @@
+ASSEMBLY LISTING
+LINE  LOC   LABEL   OPCODE  OPERAND                OBJECT CODE
+----  ---   -----   ------  -------                -----------
+   2  3000  BIGTXT  START   3000                   -- no object code (assembler directive)
+   3  3000          LDA     D1                     003021
+   4  3003          ADD     D2                     183024
+   5  3006          ADD     D3                     183027
+   6  3009          ADD     D4                     18302A
+   7  300C          ADD     D5                     18302D
+   8  300F          ADD     D6                     183030
+   9  3012          ADD     D7                     183033
+  10  3015          ADD     D8                     183036
+  11  3018          ADD     D9                     183039
+  12  301B          ADD     D10                    18303C
+  13  301E          STA     D11                    0C303F
+  14  3021  D1      WORD    1                      000001
+  15  3024  D2      WORD    2                      000002
+  16  3027  D3      WORD    3                      000003
+  17  302A  D4      WORD    4                      000004
+  18  302D  D5      WORD    5                      000005
+  19  3030  D6      WORD    6                      000006
+  20  3033  D7      WORD    7                      000007
+  21  3036  D8      WORD    8                      000008
+  22  3039  D9      WORD    9                      000009
+  23  303C  D10     WORD    10                     00000A
+  24  303F  D11     RESW    1                      -- no object code (reserved storage)
+  25  3042          END     3000                   -- no object code (assembler directive)

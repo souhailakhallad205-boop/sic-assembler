@@ -1,0 +1,13 @@
+OBJECT CODE
+LOC   OBJECT CODE              STATEMENT
+---   -----------              ---------
+1000  -- no object code (assembler directive) START 1000
+1000  00100C                   LDA ALPHA
+1003  18100F                   ADD BETA
+1006  0C1012                   STA GAMMA
+1009  381015                   JLT DONE
+100C  000005                   WORD 5
+100F  00000C                   WORD 12
+1012  -- no object code (reserved storage) RESW 1
+1015  04100C                   LDX ALPHA
+1018  -- no object code (assembler directive) END FIRST

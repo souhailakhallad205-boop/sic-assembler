@@ -1,0 +1,7 @@
+SYMBOL TABLE (SYMTAB)
+Program: GAPTST   Start: 4000   End: 4018   Length: 000018 (24 bytes)
+
+LABEL   ADDRESS
+-----   -------
+VAL1    4010
+VAL2    4015

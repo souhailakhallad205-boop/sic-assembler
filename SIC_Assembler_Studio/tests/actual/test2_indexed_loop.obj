@@ -1,0 +1,19 @@
+OBJECT CODE
+LOC   OBJECT CODE              STATEMENT
+---   -----------              ---------
+2000  -- no object code (assembler directive) START 2000
+2000  042015                   LDX ZERO
+2003  00A021                   LDA STR1,X
+2006  0CA028                   STA STR2,X
+2009  182018                   ADD ONE
+200C  28201B                   COMP MAX
+200F  2C201E                   TIX LEN
+2012  382003                   JLT LOOP
+2015  000000                   WORD 0
+2018  000001                   WORD 1
+201B  00005A                   WORD 90
+201E  000005                   WORD 5
+2021  48454C4C4F               BYTE C'HELLO'
+2026  0A1F                     BYTE X'0A1F'
+2028  -- no object code (reserved storage) RESB 5
+202D  -- no object code (assembler directive) END 2000

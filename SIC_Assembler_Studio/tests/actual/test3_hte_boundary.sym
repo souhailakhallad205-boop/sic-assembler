@@ -1,0 +1,16 @@
+SYMBOL TABLE (SYMTAB)
+Program: BIGTXT   Start: 3000   End: 3042   Length: 000042 (66 bytes)
+
+LABEL   ADDRESS
+-----   -------
+D1      3021
+D2      3024
+D3      3027
+D4      302A
+D5      302D
+D6      3030
+D7      3033
+D8      3036
+D9      3039
+D10     303C
+D11     303F

@@ -1,0 +1,16 @@
+ASSEMBLY LISTING
+LINE  LOC   LABEL   OPCODE  OPERAND                OBJECT CODE
+----  ---   -----   ------  -------                -----------
+   3  5000  EDGETS  START   5000                   -- no object code (assembler directive)
+   4  5000  BEGIN   LDX     ZERO                   04500F
+   5  5003  LOOP    LDA     TBL,X                  00D01E
+   6  5006          STA     OUT,X                  0CD023
+   7  5009          TIX     LEN                    2C5012
+   8  500C          JLT     LOOP                   385003
+   9  500F  ZERO    WORD    -1                     FFFFFF
+  10  5012  LEN     WORD    3                      000003
+  11  5015  MSG     BYTE    C'HI. THERE'           48492E205448455245
+  12  501E  TBL     BYTE    X'0102030405'          0102030405
+  13  5023  OUT     RESB    10                     -- no object code (reserved storage)
+  14  502D  LONG    BYTE    C'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ABCD' 4142434445464748494A4B4C4D4E4F505152535455565758595A3031323334353637383941424344
+  15  5055          END     BEGIN                  -- no object code (assembler directive)
